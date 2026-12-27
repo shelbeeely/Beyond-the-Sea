@@ -24,7 +24,7 @@ jobs:
       - run: |
           npm install --ignore-scripts --no-save @ruffle-rs/ruffle@0.8.0
           cp -r node_modules/@ruffle-rs/ruffle docs/ruffle
-          sed -i 's|https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/|ruffle/|' docs/index.html
+          sed -i 's|https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/|ruffle/|' docs/flash.html
           echo "a77ec0534e2acb8c914f407f7f417065cc4fbf8b6146f5071040a6cd702b554d  docs/somethinginthesea.swf" | sha256sum -c -
       - uses: actions/upload-pages-artifact@v3
         with:

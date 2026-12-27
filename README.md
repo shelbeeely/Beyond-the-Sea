@@ -2,7 +2,7 @@
 
 [Open the Part I restoration](https://shelbeeely.github.io/Beyond-the-Sea/)
 
-An unofficial preservation experiment for There’s Something in the Sea. The 1100 × 800 Flash map runs in Ruffle. Select the newspaper to enlarge it and tap again or press Escape to return.
+An unofficial preservation experiment for There’s Something in the Sea. The native mobile map uses the recovered artwork and handwriting, with a zoomable day view, newspaper reader and day-by-day Office and Boat summaries. No Flash runtime is needed on the home page. The previous Ruffle version remains available in Archive. The active marker highlight and navigation are modern additions.
 
 ## Provenance
 
@@ -12,7 +12,7 @@ All day movies and top.swf are replacements. They supply day numbers to reveal s
 
 ## Hosting
 
-Serve docs over HTTP with python -m http.server 8000 --directory docs. Open http://localhost:8000/. The static page uses the pinned Ruffle 0.8.0 browser package via jsDelivr. GitHub Pages can serve main /docs directly. The Actions deployment bundles the same runtime locally.
+Serve docs over HTTP with python -m http.server 8000 --directory docs. Open http://localhost:8000/. Only docs/flash.html uses Ruffle 0.8.0. To run that optional page locally, copy the npm package directory into docs/ruffle. GitHub Pages can serve main /docs directly. The Actions deployment bundles the same runtime locally.
 
 ## Rebuild replacement modules
 

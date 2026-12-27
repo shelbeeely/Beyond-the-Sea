@@ -1,20 +1,41 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beyond the Sea · There’s Something in the Sea</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#071415;color:#efdfbc;font:16px Georgia,serif}header,footer{flex-wrap:wrap;margin:auto;max-width:1100px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}h1{font-size:clamp(17px,3vw,26px);font-weight:400;margin:4px 0}small,button,footer{font:12px/1.5 system-ui;letter-spacing:.04em;color:#a8c3bc}small{text-transform:uppercase;letter-spacing:.19em;color:#d1ad71}button{background:#102324;border:1px solid #896f49;color:#f7e2bb;padding:10px;cursor:pointer}main{display:grid;place-items:center;background:#020707}ruffle-player{display:block;width:min(100vw,1100px,calc((100dvh - 150px)*1.375));height:auto;aspect-ratio:11/8}main:fullscreen ruffle-player{width:min(100vw,137.5dvh)}dialog{max-width:min(94vw,550px);background:#102324;color:inherit;border:1px solid #896f49;line-height:1.55}dialog::backdrop{background:#000b}a{color:inherit}
-#map{position:relative}ruffle-player{display:block}#inspect{position:absolute;left:6%;top:52%;width:19%;height:36%;transform:rotate(-8deg);background:transparent;border:none}#inspect:hover,#inspect:focus-visible{outline:2px solid #dcbd7a}#reader{padding:0;background:transparent;border:none;max-width:98vw;max-height:98dvh}#reader img{display:block;width:min(94vw,68dvh,650px)}#reader button{padding:0;border:none;background:transparent}#reader[open]{animation:open .4s ease-out}@keyframes open{from{opacity:0;transform:translate(-15%,10%) scale(.65)}}@media(prefers-reduced-motion:reduce){#reader[open]{animation:none}}
-</style>
-<header><div><small>Beyond the Sea · Part I</small><h1>There’s Something in the Sea</h1></div><button id="full">Fullscreen</button></header>
-<main><div id="map"><button id="inspect" aria-label="Read newspaper clipping"></button></div><dialog id="reader"><button aria-label="Return to map"><img src="clipping.png" alt="Local Girl Vanishes in Mysterious Attack"></button></dialog></main><footer><a href="history.html">ARG history</a><a href="remaster.html">Play HD map</a><a href="guide.html">Field notes &amp; chapters</a><button onclick="document.querySelector('body > dialog').showModal()">Restoration notes</button></footer>
-<dialog><h2>What survived</h2><p>The original Flash movie supplies the map, handwritten markings, newspaper, sounds and original inspection code. Replacement Flash modules reveal the markings and position the clipping. The wiki places the clipping on Day 1. Its map position is an estimate. A browser dialog handles reading.</p><p>Field notes link to a separate archive for the other days and chapters.</p><p><a href="https://github.com/shelbeeely/Beyond-the-Sea">View project</a> · <a href="https://ruffle.rs/">Powered by Ruffle</a></p><form method="dialog"><button>Close</button></form></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/ruffle.js"></script><script>
-const stage=document.querySelector('main'),full=document.querySelector('#full');
-full.hidden=!document.fullscreenEnabled;full.onclick=()=>stage.requestFullscreen();
-(async()=>{
- const p=window.RufflePlayer.newest().createPlayer();document.querySelector('#map').prepend(p);
- const reader=document.querySelector('#reader');
- document.querySelector('#inspect').onclick=()=>reader.showModal();
- reader.onclick=()=>reader.close();
- await p.ruffle().load({url:'somethinginthesea.swf',scale:'showAll',autoplay:'on',unmuteOverlay:'hidden',allowScriptAccess:false});
-})().catch(()=>stage.textContent='Could not load the map. Check your connection and reload.');
-</script></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09191c"><title>Beyond the Sea · The investigation</title>
+<link rel="stylesheet" href="case.css">
+<header><a class="brand" href="#map-1"><span>✧</span> Beyond the Sea</a><button id="menu">Archive ☰</button></header>
+<main>
+<nav aria-label="Chapters"><button data-part="0">I · Map</button><button data-part="1">II · Office</button><button data-part="2">III · Boat</button></nav>
+<div class="layout">
+<div class="visual">
+<div id="stage" tabindex="0" aria-label="Map. Drag to pan, pinch to zoom or use the arrow keys and plus or minus.">
+<div id="world"><img src="map.jpg" id="base" alt="Historic world map" draggable="false"></div>
+<div class="tools"><button id="overview">Full map</button><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button></div>
+</div>
+<div id="file" hidden><small id="fileLabel"></small><h2 id="fileTitle"></h2><p id="fileNote"></p><p>These entries document the original scenes. The chapter’s Flash assets are missing from this collection.</p></div>
+<div class="pager"><button id="prev" aria-label="Previous day">←</button><select id="day" aria-label="Choose day"></select><button id="next" aria-label="Next day">→</button></div>
+<div id="track"><div></div></div>
+</div>
+<div class="case">
+<article aria-live="polite"><small id="place"></small><h1 id="title"></h1><p id="desc"></p><p id="context"></p></article>
+<button id="paper"><img src="clipping.png" alt=""><span><small>Original clipping</small>Local Girl Vanishes in Mysterious Attack</span><b>↗</b></button>
+<div class="links"><a id="source" target="_blank" rel="noopener">Source ↗</a><a href="guide.html">Search field notes</a><a href="history.html">Full history</a></div>
+</div></div>
+</main>
+<dialog id="archive"><form method="dialog"><button>Close ×</button></form><h2>Archive</h2>
+<a href="guide.html">Field notes &amp; external scenes</a><a href="history.html">Campaign history</a><a href="remaster.html">HD map &amp; 4× export</a><a href="hd.html">Compare original and HD</a><a href="signals.html">Radio lab</a><a href="flash.html">Original Flash player · Ruffle</a>
+<p>This native edition uses the original artwork and reconstructed day progression. The newspaper remains available throughout the map chapter. The Office and Boat are reading editions.</p></dialog>
+<dialog id="reader"><div class="readerbar"><button id="mode">View scan</button><button id="close">Close ×</button></div>
+<div id="text"><small>Liscannor, Co. Clare · February 20, 1967</small>
+<h2>Local Girl Vanishes in Mysterious Attack</h2>
+<h3>Parents Hold Vigil as Guards Wait for Ransom Demands</h3>
+<p>Parents of a local girl continue their vigil after a shocking break-in resulting in the apparent kidnapping of their seven-year-old daughter.</p>
+<p>For generations, the Clune family cottage has been a comforting sight to fishermen in the Liscannor Bay. Visible from the water and the scenic Cliffs of Moher, it served as a local landmark. Two nights ago, its calm was shattered by an attack at 1:45 AM.</p>
+<p>Local fisherman Eamon Clune, 44, and his wife Charlotte (32) were awoken by the sudden shattering of a window in the front room. Moments later, his daughter Maura, age 7, screamed. Mr Clune rushed to investigate the noise only to notice the unknown attacker racing out of the broken window with “incredible speed.” Clune attempted to pursue, but was quickly outrun even though the attacker should have been hampered by the child’s weight.</p>
+<p>Due to the moonless night, Clune was unable to offer a description of the assailant. He notes that the attacker was thin, above average height and wore some kind of “red light.”</p>
+<p>“It seemed to come from his head,” said Clune.</p>
+<p>Superintendent Brian Kerrigan speculates that the attacker may have worn a miner’s helmet. “Based on Mr Clune’s description, it’s the only thing that makes sense.”</p>
+<p>The Clunes have received no word from the kidnapper nor any demand for ransom. “We don’t have much,” Mrs Clune wants the kidnapper to know. “But whatever we’ve got, they can have. We only want Maura back.”</p>
+<p>Sgt. Michael Whelan encourages anyone with information to come forward and advises that time is of the essence.</p>
+<hr><p class="note">Reading copy of bitmap 11. Spacing and punctuation have been normalized. The torn weekday appears to say Tuesday, though February 20, 1967 was Monday. The last line is partly torn and follows the wiki transcription.</p></div>
+<img id="scan" hidden src="clipping.png" alt="Original Maura Clune article with torn edges and portrait"></dialog>
+<script src="records.js"></script><script src="layers.js"></script><script src="case.js"></script></html>
