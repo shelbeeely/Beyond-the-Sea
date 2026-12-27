@@ -8,7 +8,7 @@ An unofficial preservation experiment for There’s Something in the Sea. The 11
 
 The original somethinginthesea.swf is unchanged. Its SHA-256 is a77ec0534e2acb8c914f407f7f417065cc4fbf8b6146f5071040a6cd702b554d. The original loader supplies the map, markers, paper01a sprite and ambient audio. clipping.png is bitmap 11 exported from the same file with JPEXS 26.6.0.
 
-All day movies and top.swf are replacements. They supply day numbers to reveal surviving map layers together. Day 1 attaches the paper sprite through the original init function. Its position, scale, angle and association with day 1 are reconstruction choices. The accessible HTML reader replaces unreliable Flash click handling. The original day evidence, top layer and subsequent chapters remain missing.
+All day movies and top.swf are replacements. They supply day numbers to reveal surviving map layers together. Day 1 attaches the paper sprite through the original init function. The wiki confirms Day 1. Position, scale and angle are reconstruction choices. The accessible HTML reader replaces unreliable Flash click handling. The original day evidence, top layer and subsequent chapters remain missing.
 
 ## Hosting
 
@@ -17,3 +17,7 @@ Serve docs over HTTP with python -m http.server 8000 --directory docs. Open http
 ## Rebuild replacement modules
 
 From the project root run python tools/gen.py, then java -jar /path/to/ffdec.jar -importScript docs/day1.swf day1-built.swf tools/imp and copy day1-built.swf to docs/day1.swf. This replaces only generated modules. JPEXS version 26.6.0 was used.
+
+## [Field notes](docs/guide.html)
+
+The searchable index covers 10 map, 113 office and 53 boat entries from the BioShock Wiki. Its numbering is independent of the 186 external snapshots indexed by Mark Meltzer Lives. No later chapter movies are bundled. See the guide for attribution and revision links.

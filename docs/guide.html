@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Field notes · Beyond the Sea</title>
+<style>
+*{box-sizing:border-box}body{background:#071415;color:#eee1c4;margin:0 auto;padding:22px 5vw 70px;max-width:1060px;font:17px/1.55 Georgia,serif}a{color:#9fd3cc;text-underline-offset:4px}h1{font-weight:400;font-size:clamp(36px,6vw,64px);margin:30px 0 0}h2{font-weight:normal;margin-bottom:4px}small,nav,button,input,select,label{font:14px/1.5 system-ui;color:#b6d4ce}small{color:#dcb977;letter-spacing:1px}nav,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{justify-content:space-between}button,input,select{background:#102426;border:1px solid #486260;border-radius:3px;padding:10px;min-height:44px;max-width:100%}button,select{cursor:pointer}button[aria-pressed=true],button:hover{background:#e1c790;color:#102426}article,section{padding:18px 0;border-top:1px solid #36504d}article p{margin:7px 0}article a{font:14px system-ui}section{margin-top:24px}span{display:inline-block;font:13px system-ui;color:#adcec7;margin:4px 12px 6px 0}#list{margin-top:12px}#browse{margin-top:36px}#total{display:block;margin:16px 0}label{display:grid;gap:5px;flex:1;min-width:155px}summary{cursor:pointer}details{margin:24px 0}#open{display:inline-block;padding:12px 0}
+</style>
+<nav><a href="./">← Return to map</a><a href="#browse">Search field notes ↓</a></nav>
+<h1>Field notes</h1>
+<p>Follow Mark Meltzer’s investigation from an Irish beach to his office in Montauk and out to sea. Later entries reveal the ending.</p>
+<section><small>EXTERNAL ARCHIVE · MARK MELTZER LIVES</small><h2>Visit a saved scene</h2>
+<p>Choose one of 186 snapshots. Scenes open in a separate fan archive. Its timeline spans 189 days, skips 62, 68, 78 and 89, and has two versions of day 10.</p>
+<div class=bar><label>Setting<select id=place><option>Map</option><option>Office</option><option>Ship</option></select></label><label>Archive day<select id=day></select></label></div><a id=open target=_blank rel=noopener></a>
+</section>
+<section id=browse><small>WIKI CHRONOLOGY · 176 ENTRIES</small><h2>Search the investigation</h2>
+<p>The wiki restarts its day count in each phase. These numbers are independent of the archive selector above. Search across all phases for a person, date or object.</p>
+<div class=bar id=filters></div>
+<p><label>Find a clue<input type=search id=query placeholder="Try Tenenbaum, music box or August 6"></label></p>
+<small role=status id=total></small>
+<div id=list></div>
+<button id=more>Show more days</button></section>
+<details><summary>Sources and limitations</summary><p>Dates and keyword index adapted from the BioShock Wiki contributors’ phase histories, revisions 311607, 313798 and 315997. Each entry links to its source. Keywords reflect mentions, including references to earlier events. Summaries cover the map and selected later days. The wiki-derived guide is available under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Original art belongs to its creators.</p><p>Scene availability comes from the <a href="https://markmeltzerlives.com/days.json">Mark Meltzer Lives index</a>. A listed scene may have missing interactions or media.</p></details>
+<script src="records.js"></script>
+<script>
+const $=s=>document.getElementById(s), names=['All','Map','Office','Ship'];
+function link(){const opt=$('day').selectedOptions[0];$('open').href='https://markmeltzerlives.com/#i='+opt.value;$('open').textContent='Open '+$('place').value+' · '+opt.text+' ↗'}
+function selectPlace(){$('day').replaceChildren();for(const [n,h,p] of archive)if(p===$('place').value)$('day').add(new Option('Day '+n+' '+h.toUpperCase(),n+(h==='pm'?'p':'')));link()}
+$('place').onchange=selectPlace;$('day').onchange=link;selectPlace();
+let phase=0,limit=12;
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+names.forEach((n,i)=>{add($('filters'),'button',n).onclick=()=>{phase=i;limit=12;render()}});
+function render(){
+ const q=$('query').value.trim().toLowerCase(),list=$('list');list.replaceChildren();let count=0;
+ [...$('filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===phase));
+ records.forEach((days,i)=>days.forEach(([date,note,tags,url],j)=>{
+ if(phase && phase!==i+1)return;
+ const title=names[i+1]+' · Day '+(j+1)+(date?' · '+date:'');
+ if(![title,note,...tags].join(' ').toLowerCase().includes(q))return;
+ if(++count>limit)return;
+ const a=add(list,'article','');add(a,'small',title);if(note)add(a,'p',note);
+ const tagsEl=add(a,'div','');tags.forEach(tag=>add(tagsEl,'span',tag));
+ const src=add(a,'a','Read wiki entry ↗');src.href=url;src.target='_blank';src.rel='noopener';
+ }));
+ $('total').textContent=count?'Showing '+Math.min(count,limit)+' of '+count:'No entries found. Try a shorter search or select All.';
+ $('more').hidden=count<=limit;
+}
+$('query').oninput=()=>{limit=12;render()};$('more').onclick=()=>{limit+=12;render()};render();
+</script></html>
