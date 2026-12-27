@@ -1,0 +1,33 @@
+name: Publish map
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - run: |
+          npm install --ignore-scripts --no-save @ruffle-rs/ruffle@0.8.0
+          cp -r node_modules/@ruffle-rs/ruffle docs/ruffle
+          sed -i 's|https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@0.8.0/|ruffle/|' docs/index.html
+          echo "a77ec0534e2acb8c914f407f7f417065cc4fbf8b6146f5071040a6cd702b554d  docs/somethinginthesea.swf" | sha256sum -c -
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
+        id: deploy
