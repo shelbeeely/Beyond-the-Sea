@@ -1,0 +1,40 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Radio lab · Beyond the Sea</title>
+<style>
+*{box-sizing:border-box}body{max-width:940px;margin:auto;padding:24px 5vw 80px;background:#071415;color:#ecdfbf;font:17px/1.55 Georgia,serif}h1,h2{font-weight:400;margin:22px 0 10px}h1{font-size:clamp(32px,6vw,52px)}nav,label,small,button,select,table,output,summary{font:14px/1.5 system-ui}nav,.controls{display:flex;flex-wrap:wrap;gap:12px}nav{justify-content:space-between}a,summary,small{color:#aad9cf}label{flex:1;min-width:145px}select,button{display:block;color:inherit;background:#14292a;border:1px solid #577570;border-radius:4px;width:100%;padding:10px;cursor:pointer}audio{width:100%;margin:14px 0}canvas{width:100%;height:100%;position:absolute;inset:0;cursor:crosshair}#plot{position:relative;height:clamp(200px,37vh,360px);background:black;overflow:hidden}#cursor{position:absolute;height:100%;border-right:2px solid white;pointer-events:none}.axis{display:flex;justify-content:space-between;gap:8px;color:#93bdb9;font:13px system-ui;margin:6px 0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #34504c;text-align:left;padding:10px 3px}section{margin-top:28px}summary{cursor:pointer}code{overflow-wrap:anywhere}
+</style>
+<nav><a href="hd.html#radio">← Original clips</a><a href="history.html">ARG history</a><a href="guide.html">Field notes</a></nav>
+<h1>Inside the radio static</h1>
+<p>Listen to what the two speakers share, then switch to their difference. Compare Radio 2 and 4 in the center channel. Try Radio 1 and 3 in the side channel.</p>
+<div class=controls>
+<label>Recording<select id=track><option value=1>Radio 1</option><option value=2>Radio 2</option><option value=3>Radio 3</option><option value=4>Radio 4</option></select></label>
+<label>Channel<select id=mix><option value=mid>Center (L + R) / 2</option><option value=side>Side (L − R) / 2</option><option value=l>Left</option><option value=r>Right</option></select></label>
+<label>Passband<select id=band><option value=all>Full range</option><option value=voice>300–3400 Hz</option><option value=lo>Below 300 Hz</option><option value=hi>Above 3400 Hz</option></select></label>
+<label>Direction<select id=direction><option>Forward</option><option>Reverse</option></select></label>
+<label>Speed<select id=rate><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option></select></label></div>
+<audio id=player controls loop></audio>
+<div class=axis><span>11,025 Hz</span><span>Bright = stronger</span></div>
+<div id=plot><canvas id=spec width=860 height=256 aria-label="Spectrogram. Use the audio controls to seek."></canvas><div id=cursor></div></div>
+<div class=axis><span>0 Hz · 0 s</span><span id=end></span></div><output id=report aria-live=polite>Decoding…</output>
+<p><small>Tap the plot to seek. Playback loops. Channels are rendered to mono. The display follows the selected direction and filter. Speed changes playback only. Reversing or filtering noise can make it resemble speech.</small></p>
+<details><summary>How to read the spectrogram</summary><p>Time runs from left to right. Higher frequencies are nearer the top. Each column is a 512-sample Hann-windowed Fourier transform at 22,050 Hz. Color spans 75 dB below each view’s peak, so compare patterns rather than absolute brightness. The audio is peak-limited to 75% and quieter signals are amplified at most fourfold.</p></details>
+<section><h2>Two moments worth hearing</h2>
+<p>Radio 2 has two narrow tones near 514 and 910 Hz that rise together around 2.9 seconds and fade near 3.8 seconds. Radio 4 has a prominent tone near 646 Hz from roughly 7.2 to 8.1 seconds. These are measured features. They do not establish a code or identify a speaker.</p>
+<div class=controls><button data-cue="2">Radio 2 · cue at 2.65 s</button><button data-cue="4">Radio 4 · cue at 6.95 s</button></div>
+<small>These buttons reset to forward, full-range center audio at normal speed. Press play to listen.</small></section>
+<section><h2>Two different alignments</h2>
+<p>The strongest match between Radio 2 and 4 is in the center. It largely disappears in the side channel. Radio 1 and 3 behave differently. Their strongest side match occurs more than a second away from the center match. A single time shift cannot account for both.</p>
+<table><thead><tr><th>Pair</th><th>Channel</th><th>Peak |r|</th><th>Lag</th></tr></thead><tbody>
+<tr><td>2 / 4</td><td>Center</td><td>0.467</td><td>+394 ms</td></tr>
+<tr><td>2 / 4</td><td>Side</td><td>0.038</td><td>−6066 ms</td></tr>
+<tr><td>1 / 3</td><td>Center</td><td>0.370</td><td>+475 ms</td></tr>
+<tr><td>1 / 3</td><td>Side</td><td>0.256</td><td>+1663 ms</td></tr>
+</tbody></table>
+<p>Positive lag means the matching sound occurs later in the first track. Values are peak absolute cross-correlations normalized by the full recordings’ energies at 22,050 Hz. The earlier listening room measured at 8 kHz. Different bandwidths yield different values.</p>
+<p>These patterns are consistent with reused layers. They cannot distinguish production choices from deliberate clues. No intelligible hidden phrase or coded signal has been verified.</p></section>
+<section><h2>Unused or just waiting?</h2>
+<p><b>The clipping.</b> Sprite 13 is exported as <code>paper01a</code>. The original timeline never places it and the surviving scripts do not directly request it by name. The newspaper artwork is still inside. Our replacement Day 1 movie explicitly attaches it. The missing movie could have used it too.</p>
+<p><b>The flicker.</b> The main script defines <code>bg_flicker</code>, which can momentarily darken the map and call <code>kill_flicker</code> to clear it. No call to the first function appears in the surviving main timeline. That makes it a candidate for dormant code. An external module could have invoked it.</p>
+<p><b>Empty sprites.</b> Of 47 sprite definitions, 26 have six-byte bodies. IDs 67–92 hold the framework’s class linkage and initialization rather than hidden pictures. The other 21 include the clipping, loader, map, handwriting, sound control and visual covers. All nine embedded sounds have script references.</p>
+<p><b>The missing day.</b> The map’s own display list skips Day 2. Its Day 10 artwork is present regardless of whether the morning or evening file loads. These are separate questions from which days collectors preserved.</p></section>
+<script src="signals.js"></script></html>

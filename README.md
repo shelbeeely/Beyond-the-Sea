@@ -21,3 +21,9 @@ From the project root run python tools/gen.py, then java -jar /path/to/ffdec.jar
 ## [Field notes](docs/guide.html)
 
 The searchable index covers 10 map, 113 office and 53 boat entries from the BioShock Wiki. Its numbering is independent of the 186 external snapshots indexed by Mark Meltzer Lives. No later chapter movies are bundled. See the guide for attribution and revision links.
+
+
+## Campaign documentation and sound research
+
+[Read the history](docs/history.html) for the campaign narrative, daily record, puzzles, live events, ending and source register. [Open the radio lab](docs/signals.html) to isolate channels, filter audio and explore reverse playback. See [research notes](RESEARCH.md) for the asset audit, signal measurements and reproducibility instructions. The timing and spectrum observations do not establish a hidden message.
+
